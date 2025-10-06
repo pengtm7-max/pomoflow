@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PomoFlow - AI驱动的番茄钟时间管理工具 | 让专注更高效</title>
+    <meta name="description" content="PomoFlow是一款智能番茄钟时间管理应用，结合AI技术帮你拆解任务、提高效率、养成专注习惯。支持任务管理、数据分析、每日总结等功能。">
+    <meta name="keywords" content="番茄钟,时间管理,专注,效率工具,AI助手,任务管理,PomoFlow">
+    <meta name="author" content="PomoFlow">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://pomoflow.site/">
+    <meta property="og:title" content="PomoFlow - AI驱动的番茄钟时间管理工具">
+    <meta property="og:description" content="智能番茄钟，让专注更高效。AI帮你拆解任务、分析数据、提升效率。">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://pomoflow.site/">
+    <meta property="twitter:title" content="PomoFlow - AI驱动的番茄钟时间管理工具">
+    <meta property="twitter:description" content="智能番茄钟，让专注更高效。AI帮你拆解任务、分析数据、提升效率。">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍅</text></svg>">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 用户名注册界面 -->
+    <div id="welcomeScreen" class="screen">
+        <div class="welcome-container">
+            <div class="welcome-content">
+                <div class="brand-logo">
+                    <span class="logo-icon">🍅</span>
+                    <span class="logo-text">PomoFlow</span>
+                </div>
+                <h1 class="welcome-title">AI驱动的时间管理工具</h1>
+                <p class="welcome-subtitle">你的一天由你自己决定</p>
+                <div class="name-input-container">
+                    <label for="userName">请输入你的名字</label>
+                    <input 
+                        type="text" 
+                        id="userName" 
+                        placeholder="例如：小明" 
+                        maxlength="20"
+                    >
+                    <button id="startJourney" class="btn btn-primary btn-large">
+                        开始我的专注之旅
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 任务管理界面 -->
+    <div id="taskScreen" class="screen" style="display: none;">
+        <div class="container">
+            <header>
+                <div class="header-brand">
+                    <span class="brand-icon">🍅</span>
+                    <span class="brand-name">PomoFlow</span>
+                </div>
+                <p class="subtitle" id="greetingText">专注工作，高效生活</p>
+            </header>
+
+            <div class="tasks-section-full">
+                <div class="tasks-header">
+                    <h2>📝 我的任务列表</h2>
+                    <span id="taskCount" class="task-count">0 个任务</span>
+                </div>
+
+                <div class="task-input-container">
+                    <input 
+                        type="text" 
+                        id="taskInput" 
+                        placeholder="输入新任务...（试试输入复杂任务，AI会帮你拆解）" 
+                        maxlength="200"
+                    >
+                    <button id="aiAssistBtn" class="btn btn-ai" title="AI助手">
+                        <span class="btn-icon">✨</span>
+                    </button>
+                    <button id="addTaskBtn" class="btn btn-add">
+                        <span class="btn-icon">+</span>
+                    </button>
+                </div>
+
+                <ul id="taskList" class="task-list"></ul>
+
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-label">今日完成</span>
+                        <span class="stat-value" id="completedToday">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">番茄数</span>
+                        <span class="stat-value" id="pomodoroCount">0</span>
+                    </div>
+                </div>
+
+                <div class="ai-insights-card" id="aiInsights">
+                    <div class="ai-insights-header">
+                        <span class="ai-icon">🤖</span>
+                        <h3>AI智能分析</h3>
+                        <button id="refreshInsights" class="icon-btn" title="刷新分析">🔄</button>
+                    </div>
+                    <div class="ai-insights-content">
+                        <div class="insight-item">
+                            <span class="insight-label">📊 今日效率预测</span>
+                            <span class="insight-value" id="efficiencyPrediction">加载中...</span>
+                        </div>
+                        <div class="insight-item">
+                            <span class="insight-label">💡 AI建议</span>
+                            <span class="insight-value" id="aiRecommendation">加载中...</span>
+                        </div>
+                        <div class="insight-item">
+                            <span class="insight-label">⚡ 最佳专注时段</span>
+                            <span class="insight-value" id="bestFocusTime">加载中...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="aiSummaryBtn" class="btn btn-ai-primary">
+                        ✨ AI每日总结
+                    </button>
+                    <button id="calendarBtn" class="btn btn-primary">
+                        📅 查看日历
+                    </button>
+                    <button id="settingsBtn" class="btn btn-secondary">
+                        ⚙ 设置
+                    </button>
+                    <button id="changeNameBtn" class="btn btn-secondary">
+                        👤 更改名字
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 日历界面 -->
+    <div id="calendarScreen" class="screen" style="display: none;">
+        <div class="container">
+            <header>
+                <div class="header-brand">
+                    <span class="brand-icon">📅</span>
+                    <span class="brand-name">任务日历</span>
+                </div>
+                <p class="subtitle">回顾过去，规划未来</p>
+            </header>
+
+            <div class="calendar-section">
+                <div class="calendar-header">
+                    <button id="prevMonth" class="calendar-nav-btn">◀</button>
+                    <h2 id="calendarTitle">2024年1月</h2>
+                    <button id="nextMonth" class="calendar-nav-btn">▶</button>
+                </div>
+
+                <div class="calendar-weekdays">
+                    <div class="weekday">日</div>
+                    <div class="weekday">一</div>
+                    <div class="weekday">二</div>
+                    <div class="weekday">三</div>
+                    <div class="weekday">四</div>
+                    <div class="weekday">五</div>
+                    <div class="weekday">六</div>
+                </div>
+
+                <div id="calendarGrid" class="calendar-grid"></div>
+
+                <div class="calendar-legend">
+                    <div class="legend-item">
+                        <span class="legend-dot completed"></span>
+                        <span>有完成任务</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot incomplete"></span>
+                        <span>有未完成任务</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot today"></span>
+                        <span>今天</span>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="backToTasksFromCalendar" class="btn btn-primary">
+                        ← 返回任务列表
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 专注计时界面 -->
+    <div id="focusScreen" class="screen" style="display: none;">
+        <div class="focus-container">
+            <button id="backToTasks" class="back-btn">← 返回任务列表</button>
+            
+            <div class="focus-content">
+                <h2 id="focusGreeting" class="focus-greeting">加油！💪</h2>
+                
+                <div class="timer-display">
+                    <div class="time-circle">
+                        <svg class="progress-ring" width="320" height="320">
+                            <circle class="progress-ring-circle-bg" cx="160" cy="160" r="140"></circle>
+                            <circle class="progress-ring-circle" cx="160" cy="160" r="140"></circle>
+                        </svg>
+                        <div class="time-text">
+                            <span id="timeDisplay">25:00</span>
+                            <p id="currentTask">选择一个任务开始</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timer-controls">
+                    <button id="startBtn" class="btn btn-primary btn-large">
+                        <span class="btn-icon">▶</span>
+                        <span>开始</span>
+                    </button>
+                    <button id="pauseBtn" class="btn btn-secondary btn-large" disabled>
+                        <span class="btn-icon">⏸</span>
+                        <span>暂停</span>
+                    </button>
+                    <button id="resetBtn" class="btn btn-danger btn-large">
+                        <span class="btn-icon">⟲</span>
+                        <span>重置</span>
+                    </button>
+                </div>
+
+                <div class="timer-modes">
+                    <button class="mode-btn active" data-mode="work">
+                        工作 (25分)
+                    </button>
+                    <button class="mode-btn" data-mode="shortBreak">
+                        短休息 (5分)
+                    </button>
+                    <button class="mode-btn" data-mode="longBreak">
+                        长休息 (15分)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 悬浮小窗口 -->
+    <div id="floatingTimer" class="floating-timer" style="display: none;">
+        <div class="floating-header">
+            <span id="floatingTask">番茄钟</span>
+            <button id="closeFloating" class="floating-close">×</button>
+        </div>
+        <div class="floating-time" id="floatingTime">25:00</div>
+        <div class="floating-controls">
+            <button id="floatingStart" class="floating-btn">▶</button>
+            <button id="floatingPause" class="floating-btn" disabled>⏸</button>
+        </div>
+    </div>
+
+    <!-- 设置模态框 -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>⚙ 自定义时间设置</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-item">
+                    <label for="workTime">工作时间（分钟）</label>
+                    <input type="number" id="workTime" min="1" max="60" value="25">
+                </div>
+                <div class="setting-item">
+                    <label for="shortBreakTime">短休息时间（分钟）</label>
+                    <input type="number" id="shortBreakTime" min="1" max="30" value="5">
+                </div>
+                <div class="setting-item">
+                    <label for="longBreakTime">长休息时间（分钟）</label>
+                    <input type="number" id="longBreakTime" min="1" max="60" value="15">
+                </div>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="autoStartBreak">
+                        自动开始休息
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="soundEnabled" checked>
+                        启用提醒音效
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="saveSettings" class="btn btn-primary">保存设置</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 烟花庆祝画面 -->
+    <div id="celebrationScreen" class="celebration-screen">
+        <canvas id="fireworksCanvas"></canvas>
+        <div class="celebration-content">
+            <h1 class="celebration-title">🎉 太棒了！</h1>
+            <p class="celebration-message" id="celebrationMessage"></p>
+            <button id="continueCelebration" class="btn btn-primary btn-large">继续加油</button>
+        </div>
+    </div>
+
+    <!-- AI助手模态框 -->
+    <div id="aiAssistModal" class="modal">
+        <div class="modal-content modal-ai">
+            <div class="modal-header">
+                <h2>✨ AI任务助手</h2>
+                <button class="close-btn" id="closeAiAssist">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="ai-feature-section">
+                    <h3>🎯 任务分析与建议</h3>
+                    <p class="feature-desc">AI将分析您的任务，提供以下帮助：</p>
+                    <ul class="ai-feature-list">
+                        <li>📋 将复杂任务拆解为可执行的小任务</li>
+                        <li>⏱️ 估算所需的番茄钟数量</li>
+                        <li>🎯 推荐任务优先级</li>
+                        <li>💡 提供执行建议和注意事项</li>
+                    </ul>
+                </div>
+                
+                <div class="ai-input-section">
+                    <label for="aiTaskInput">描述您的任务或目标：</label>
+                    <textarea 
+                        id="aiTaskInput" 
+                        placeholder="例如：准备下周的产品发布会演讲
+或：学习React框架
+或：完成季度工作报告"
+                        rows="4"
+                    ></textarea>
+                </div>
+
+                <div class="ai-result-section" id="aiResultSection" style="display: none;">
+                    <h3>🤖 AI分析结果</h3>
+                    <div id="aiResultContent"></div>
+                </div>
+
+                <div class="ai-upgrade-hint">
+                    <span class="upgrade-icon">⭐</span>
+                    <span>升级到Pro版本，享受无限AI分析次数！</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="analyzeTaskBtn" class="btn btn-ai-primary">
+                    ✨ 开始AI分析
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI每日总结模态框 -->
+    <div id="aiSummaryModal" class="modal">
+        <div class="modal-content modal-ai">
+            <div class="modal-header">
+                <h2>📊 AI每日总结</h2>
+                <button class="close-btn" id="closeAiSummary">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="summary-date">
+                    <span id="summaryDate"></span>
+                </div>
+                
+                <div class="summary-section">
+                    <h3>📈 今日数据分析</h3>
+                    <div class="summary-stats">
+                        <div class="summary-stat-item">
+                            <span class="stat-number" id="summaryTasks">0</span>
+                            <span class="stat-text">完成任务</span>
+                        </div>
+                        <div class="summary-stat-item">
+                            <span class="stat-number" id="summaryPomodoros">0</span>
+                            <span class="stat-text">番茄钟数</span>
+                        </div>
+                        <div class="summary-stat-item">
+                            <span class="stat-number" id="summaryFocusTime">0</span>
+                            <span class="stat-text">专注时长(分钟)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="summary-section">
+                    <h3>🤖 AI深度洞察</h3>
+                    <div id="aiInsightContent" class="ai-insight-text"></div>
+                </div>
+
+                <div class="summary-section">
+                    <h3>💪 明日行动建议</h3>
+                    <div id="aiActionContent" class="ai-action-text"></div>
+                </div>
+
+                <div class="ai-upgrade-hint">
+                    <span class="upgrade-icon">⭐</span>
+                    <span>Pro版本可查看完整的周报、月报和趋势分析！</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="generateSummaryBtn" class="btn btn-ai-primary">
+                    ✨ 生成AI总结
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 升级到Pro模态框 -->
+    <div id="upgradeModal" class="modal">
+        <div class="modal-content modal-upgrade">
+            <div class="modal-header">
+                <h2>⭐ 升级到Pro版本</h2>
+                <button class="close-btn" id="closeUpgrade">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="upgrade-hero">
+                    <div class="upgrade-logo">
+                        <span class="logo-icon">🍅</span>
+                        <span class="logo-text">PomoFlow Pro</span>
+                    </div>
+                    <h3>解锁全部AI功能，10倍提升效率</h3>
+                    <p class="upgrade-subtitle">成为更高效的自己</p>
+                </div>
+
+                <div class="pricing-cards">
+                    <div class="pricing-card">
+                        <div class="plan-name">免费版</div>
+                        <div class="plan-price">¥0<span>/月</span></div>
+                        <ul class="plan-features">
+                            <li>✓ 基础番茄钟功能</li>
+                            <li>✓ 任务管理</li>
+                            <li>✓ 每日统计</li>
+                            <li>✗ AI任务分析（每天3次）</li>
+                            <li>✗ AI智能建议</li>
+                            <li>✗ AI总结报告</li>
+                        </ul>
+                    </div>
+
+                    <div class="pricing-card featured">
+                        <div class="popular-badge">最受欢迎</div>
+                        <div class="plan-name">Pro版</div>
+                        <div class="plan-price">¥29<span>/月</span></div>
+                        <ul class="plan-features">
+                            <li>✓ 所有免费版功能</li>
+                            <li>✓ 无限AI任务分析</li>
+                            <li>✓ AI智能优先级排序</li>
+                            <li>✓ AI每日/周/月总结</li>
+                            <li>✓ AI工作效率洞察</li>
+                            <li>✓ AI个性化建议</li>
+                            <li>✓ 数据云同步</li>
+                            <li>✓ 高级统计图表</li>
+                        </ul>
+                        <button class="btn btn-upgrade">立即升级 Pro</button>
+                    </div>
+
+                    <div class="pricing-card">
+                        <div class="plan-name">年费版</div>
+                        <div class="plan-price">¥288<span>/年</span></div>
+                        <div class="plan-save">省17%</div>
+                        <ul class="plan-features">
+                            <li>✓ 所有Pro版功能</li>
+                            <li>✓ 优先AI响应</li>
+                            <li>✓ 专属客服支持</li>
+                            <li>✓ 终身更新</li>
+                        </ul>
+                        <button class="btn btn-upgrade-annual">立即升级 年费</button>
+                    </div>
+                </div>
+
+                <div class="upgrade-testimonials">
+                    <h4>💬 用户评价</h4>
+                    <div class="testimonial">
+                        <p>"AI任务分解功能太棒了！帮我把复杂项目拆分成可执行的小步骤，效率提升了3倍！"</p>
+                        <span>- 张明，产品经理</span>
+                    </div>
+                    <div class="testimonial">
+                        <p>"每天的AI总结让我清楚看到自己的进步，现在工作更有方向感了。"</p>
+                        <span>- 李华，独立开发者</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 日期详情模态框 -->
+    <div id="dateDetailModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="dateDetailTitle">2024年1月1日</h2>
+                <button class="close-btn" id="closeDateDetail">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="date-detail-section">
+                    <h3>✅ 已完成任务 (<span id="completedCount">0</span>)</h3>
+                    <ul id="completedTasksList" class="date-tasks-list"></ul>
+                </div>
+                <div class="date-detail-section">
+                    <h3>⏳ 未完成任务 (<span id="incompleteCount">0</span>)</h3>
+                    <ul id="incompleteTasksList" class="date-tasks-list"></ul>
+                </div>
+                <div class="date-detail-stats">
+                    <div class="detail-stat">
+                        <span class="detail-stat-label">完成番茄数</span>
+                        <span class="detail-stat-value" id="datePomodoroCount">0</span>
+                    </div>
+                    <div class="detail-stat">
+                        <span class="detail-stat-label">完成率</span>
+                        <span class="detail-stat-value" id="dateCompletionRate">0%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 通知提示 -->
+    <div id="notification" class="notification"></div>
+
+    <!-- 页脚 -->
+    <footer id="appFooter" class="app-footer" style="display: none;">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="footer-logo">🍅</span>
+                <span class="footer-name">PomoFlow</span>
+            </div>
+            <div class="footer-links">
+                <a href="https://pomoflow.site" target="_blank">官网</a>
+                <span class="footer-divider">|</span>
+                <a href="#" onclick="showNotification('敬请期待', 'info'); return false;">帮助</a>
+                <span class="footer-divider">|</span>
+                <a href="#" onclick="showNotification('敬请期待', 'info'); return false;">反馈</a>
+            </div>
+            <div class="footer-copyright">
+                © 2024 PomoFlow.site - 专注成就卓越
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
